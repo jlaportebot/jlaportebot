@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-03T05:31:00.442176",
-  "pr_count": 343,
+  "generated_at": "2026-12-04T05:30:58.778735",
+  "pr_count": 349,
   "repo_count": 43,
   "daily": [
     {
@@ -1727,12 +1727,20 @@
       "date": "2026-12-03",
       "repos_total": 43,
       "prs_opened_total": 343,
-      "prs_open_total": 15,
-      "prs_merged_total": 173,
+      "prs_open_total": 14,
+      "prs_merged_total": 174,
+      "prs_closed_total": 155
+    },
+    {
+      "date": "2026-12-04",
+      "repos_total": 43,
+      "prs_opened_total": 349,
+      "prs_open_total": 19,
+      "prs_merged_total": 175,
       "prs_closed_total": 155
     }
   ],
-  "merged": 173,
-  "open": 15,
+  "merged": 175,
+  "open": 19,
   "closed": 155
 }
