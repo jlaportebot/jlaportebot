@@ -6,7 +6,6 @@ breakdown below so it's obvious which models drove the usage.
 """
 import json
 import sys
-from collections import defaultdict
 from datetime import datetime
 from pathlib import Path
 
@@ -17,7 +16,6 @@ from theme import (
 )
 
 TOKEN_FILE = Path(__file__).parent.parent / "token_lifetime.json"
-CLAUDE_DIR = Path.home() / ".claude" / "projects"
 
 # Layout constants so nothing is cut off.
 CANVAS_H = 620
@@ -40,46 +38,6 @@ def load_hermes_tokens():
         return {"lifetime_total": 0, "sessions_count": 0, "last_update": ""}
 
 
-def claude_tokens():
-    """Aggregate Claude Code CLI token usage per model across all JSONL files."""
-    per_model = defaultdict(lambda: {"in": 0, "out": 0, "cache_r": 0, "cache_w": 0})
-    session_ids = set()
-    cost = 0.0
-    if not CLAUDE_DIR.exists():
-        return per_model, session_ids, cost
-    for path in CLAUDE_DIR.rglob("*.jsonl"):
-        try:
-            lines = path.read_text(errors="replace").splitlines()
-        except OSError:
-            continue
-        for line in lines:
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                record = json.loads(line)
-            except json.JSONDecodeError:
-                continue
-            sid = record.get("sessionId")
-            if sid:
-                session_ids.add(sid)
-            mu = record.get("modelUsage") or {}
-            for model, usage in mu.items():
-                if not isinstance(usage, dict):
-                    continue
-                entry = per_model[model]
-                entry["in"] += int(usage.get("inputTokens") or 0)
-                entry["out"] += int(usage.get("outputTokens") or 0)
-                entry["cache_r"] += int(usage.get("cacheReadInputTokens") or 0)
-                entry["cache_w"] += int(usage.get("cacheCreationInputTokens") or 0)
-            if record.get("totalCostUSD"):
-                try:
-                    cost += float(record["totalCostUSD"])
-                except (TypeError, ValueError):
-                    pass
-    return per_model, session_ids, cost
-
-
 def human(n):
     if n is None:
         return "0"
@@ -98,7 +56,7 @@ def pct(part, whole):
     return f"{100.0 * part / whole:.1f}%"
 
 
-def render(nim_total, nim_sessions, nim_updated, claude_total, sessions, cost, per_model):
+def render(nim_total, nim_sessions, nim_updated, claude_total, claude_sessions, cost, per_model):
     grand = nim_total + claude_total
     nim_pct = pct(nim_total, grand)
     claude_pct = pct(claude_total, grand)
@@ -122,14 +80,14 @@ def render(nim_total, nim_sessions, nim_updated, claude_total, sessions, cost, p
     parts.append(stat_card(cx, CARDS_Y, cw, CARDS_H, "Claude Code CLI (controlled by hermes)",
                            human(claude_total), ANTHROPIC,
                            value_size=32,
-                           sublabel=f"{len(sessions)} sessions  •  ${cost:,.2f} cost  •  {claude_pct} of total"))
+                           sublabel=f"{claude_sessions:,} sessions  •  {claude_pct} of total"))
 
     # Card 3: Total
     tx = cx + cw + 20
     parts.append(stat_card(tx, CARDS_Y, cw, CARDS_H, "Combined Total",
                            human(grand), TOTAL,
                            value_size=34,
-                           sublabel=f"NIM {human(nim_total)} + Claude {human(claude_total)}  •  never resets"))
+                           sublabel=f"NIM {human(nim_total)} + Claude {human(claude_total)}"))
 
     # --- Claude per-model breakdown -------------------------------------
     parts.append(
@@ -184,7 +142,7 @@ def render(nim_total, nim_sessions, nim_updated, claude_total, sessions, cost, p
     claude_share = pct(claude_total, grand) if grand else "0.0%"
     parts.append(
         f'  <text x="32" y="{fy}" fill="{TEXT_MUTED}" font-size="10" font-family="{MONO}">'
-        f"Claude = {claude_share} of grand total · {len(sessions)} sessions · ${cost:,.2f} cost</text>"
+        f"Claude = {claude_share} of grand total · {claude_sessions:,} sessions · ${cost:,.2f} cost · lifetime ledger</text>"
     )
 
     parts.append(close_svg([]))
@@ -194,20 +152,22 @@ def render(nim_total, nim_sessions, nim_updated, claude_total, sessions, cost, p
 def main():
     out = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(".")
     out.mkdir(parents=True, exist_ok=True)
-    hermes = load_hermes_tokens()
-    nim_total = hermes.get("lifetime_total", 0)
-    nim_sessions = hermes.get("sessions_count", 0)
-    nim_updated = hermes.get("last_update", "")
-    claude_map, sessions, cost = claude_tokens()
-    claude_total = sum(d["in"] + d["out"] + d["cache_r"] + d["cache_w"] for d in claude_map.values())
+    tokens = load_hermes_tokens()
+    nim_total = tokens.get("lifetime_total", 0)
+    nim_sessions = tokens.get("sessions_count", 0)
+    nim_updated = tokens.get("last_update", "")
+    claude_total = tokens.get("claude_total", 0)
+    claude_sessions = tokens.get("claude_sessions", 0)
+    cost = tokens.get("claude_cost", 0.0)
+    claude_models = tokens.get("claude_models", {})
 
-    svg = render(nim_total, nim_sessions, nim_updated, claude_total, sessions, cost, claude_map)
+    svg = render(nim_total, nim_sessions, nim_updated, claude_total, claude_sessions, cost, claude_models)
     svg_path = out / "token-stats.svg"
     svg_path.write_text(svg)
     grand = nim_total + claude_total
     print(f"Token chart → {svg_path} ({len(svg)} bytes) "
           f"NIM={human(nim_total)} Claude={human(claude_total)} Total={human(grand)} "
-          f"models={len(claude_map)}")
+          f"models={len(claude_models)}")
     return 0
 
 

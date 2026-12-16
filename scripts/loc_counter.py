@@ -16,6 +16,7 @@ Root causes fixed:
 """
 import json
 import os
+import shlex
 import subprocess
 import sys
 import time
@@ -105,110 +106,81 @@ def get_owned_repo_stats(repo):
     return None, None, None
 
 
+SEARCH_PAGE_SIZE = 100
+SEARCH_MAX_PAGES = 10
+PR_LIST_JQ = '.items[] | "\\(.repository_url) \\(.number)"'
+
+
+def search_closed_pr_page_cmd(page):
+    """Shell command for one page of closed PRs authored by USERNAME."""
+    query = shlex.quote(f"type:pr author:{USERNAME} is:closed")
+    return (
+        f"gh api -X GET search/issues -f q={query} "
+        f"-f per_page={SEARCH_PAGE_SIZE} -f page={page} "
+        f"--jq {shlex.quote(PR_LIST_JQ)} 2>/dev/null"
+    )
+
+
+def parse_pr_line(line):
+    """Turn '<repository_url> <number>' into (owner/repo, number) for external repos."""
+    url, _, number = line.strip().rpartition(" ")
+    parts = url.rstrip("/").split("/")
+    if len(parts) < 2 or not number.isdigit():
+        return None
+    repo = f"{parts[-2]}/{parts[-1]}"
+    if repo.lower().startswith(f"{USERNAME.lower()}/"):
+        return None
+    return repo, int(number)
+
+
+def list_external_prs():
+    """All (repo, number) pairs for closed PRs by USERNAME outside their own repos."""
+    pr_list = []
+    for page in range(1, SEARCH_MAX_PAGES + 1):
+        out, rc = run(search_closed_pr_page_cmd(page), timeout=120)
+        if rc != 0 or not out:
+            break
+        lines = out.split("\n")
+        pr_list.extend(pr for pr in map(parse_pr_line, lines) if pr)
+        if len(lines) < SEARCH_PAGE_SIZE:
+            break
+    return pr_list
+
+
+def get_pr_diff_stats(repo, number):
+    """(additions, deletions) for one pull request, or (0, 0) if the API call fails."""
+    out, _ = run(
+        f"gh api repos/{repo}/pulls/{number} --jq '.additions,.deletions' 2>/dev/null",
+        timeout=15,
+    )
+    lines = out.strip().split("\n")
+    if len(lines) < 2:
+        return 0, 0
+    try:
+        return int(lines[0]), int(lines[1])
+    except ValueError:
+        return 0, 0
+
+
 def get_external_repos_stats():
-    """Get ALL external PR diff stats. Uses search/issues for PR numbers,
-    then pulls API for additions/deletions per repo.
-    Returns dict: {repo_name: (added, deleted, pr_count)}
+    """Diff stats for every external repo the user has closed PRs in.
+
+    Returns {repo_name: {"added", "deleted", "count"}}.
     """
-    # Step 1: Get all closed PRs by user via search/issues (gets PR numbers + repos)
-    pr_list = []  # list of (repo, pr_number)
-    page = 1
-    while True:
-        cmd = (
-            f'gh api "search/issues?q=type:pr+author:{USERNAME}+is:closed"'
-            f"&per_page=100&page={page}\" --jq '.items[] | "
-            f"{{repo: .repository_url, number}}' 2>/dev/null"
-        )
-        out, rc = run(cmd, timeout=120)
-        if not out or rc != 0:
-            break
-        items = []
-        for line in out.split("\n"):
-            line = line.strip()
-            if line.startswith("{"):
-                try:
-                    items.append(json.loads(line))
-                except json.JSONDecodeError:
-                    pass
-        if not items:
-            break
-        for pr in items:
-            repo_url = pr.get("repo", "")
-            parts = repo_url.rstrip("/").split("/")
-            if len(parts) >= 2:
-                repo = f"{parts[-2]}/{parts[-1]}"
-                if not repo.startswith(f"{USERNAME}/"):
-                    pr_list.append((repo, pr.get("number")))
-        if len(items) < 100:
-            break
-        page += 1
-        if page > 10:
-            break
-
-    print(f"  Found {len(pr_list)} external PRs total", flush=True)
-
-    # Step 2: Group by repo and fetch additions/deletions per PR
     repo_prs = {}
-    for repo, num in pr_list:
-        if num is None:
-            continue
-        repo_prs.setdefault(repo, []).append(num)
+    for repo, number in list_external_prs():
+        repo_prs.setdefault(repo, []).append(number)
+    print(f"  Found {sum(len(v) for v in repo_prs.values())} external PRs in {len(repo_prs)} repos", flush=True)
 
     stats = {}
     for repo, pr_nums in repo_prs.items():
-        added = 0
-        deleted = 0
-        for num in pr_nums:
-            out, rc = run(
-                f"gh api repos/{repo}/pulls/{num} --jq '.additions,.deletions' 2>/dev/null",
-                timeout=15,
-            )
-            if out:
-                lines = out.strip().split("\n")
-                if len(lines) >= 2:
-                    try:
-                        added += int(lines[0].strip())
-                        deleted += int(lines[1].strip())
-                    except ValueError:
-                        pass
+        added = deleted = 0
+        for number in pr_nums:
+            pr_added, pr_deleted = get_pr_diff_stats(repo, number)
+            added += pr_added
+            deleted += pr_deleted
         stats[repo] = {"added": added, "deleted": deleted, "count": len(pr_nums)}
-
     return stats
-
-
-def count_prs_in_repo(repo):
-    """Count PR diff stats via pulls API for external repos."""
-    all_prs = []
-    for state in ["merged", "open"]:
-        out, rc = run(
-            f'gh api "search/issues?q=type:pr+author:{USERNAME}+repo:{repo}+is:{state}"'
-            f'&per_page=100" --jq \'.items[].number\' 2>/dev/null',
-            timeout=30,
-        )
-        if out:
-            for n in out.split("\n"):
-                if n.strip().isdigit():
-                    all_prs.append(int(n.strip()))
-
-    if not all_prs:
-        return 0, 0, 0
-
-    total_added = 0
-    total_deleted = 0
-    for num in all_prs:
-        out, rc = run(
-            f"gh api repos/{repo}/pulls/{num} --jq '{{a:.additions,d:.deletions}}' 2>/dev/null",
-            timeout=15,
-        )
-        if out:
-            try:
-                data = json.loads(out)
-                total_added += data.get("a", 0)
-                total_deleted += data.get("d", 0)
-            except json.JSONDecodeError:
-                pass
-
-    return total_added, total_deleted, len(all_prs)
 
 
 def format_number(n):
@@ -271,125 +243,93 @@ def commit_str(n):
     return str(int(n))
 
 
-def main():
-    print(f"Counting Loc for @{USERNAME} via API (deterministic, no cloning)...", flush=True)
+def merge_repo_stats(cache, repo, added, deleted, commits, repo_type):
+    """Record fresh numbers for a repo, never letting its lifetime totals shrink."""
+    prev = cache["repos"].get(repo, {})
+    entry = {
+        "added": max(added, prev.get("added", 0)),
+        "deleted": max(deleted, prev.get("deleted", 0)),
+        "commits": max(commits, prev.get("commits", 0)),
+        "type": repo_type,
+        "last_updated": datetime.now(timezone.utc).isoformat(),
+    }
+    cache["repos"][repo] = entry
+    return entry
 
-    cache = load_cache()
 
-    total_added = 0
-    total_deleted = 0
-    total_commits = 0
-    repos_with_commits = 0
-    repos_failed = 0
-    cached_repos_used = 0
-
-    # === Phase 1: Owned repos via stats/contributors API ===
-    owned_repos = get_owned_repos()
-    print(f"\nPhase 1: Owned repos ({len(owned_repos)} via user/repos?affiliation=owner)", flush=True)
-
+def refresh_owned(cache, owned_repos):
+    """Refresh owned repos from the API. Returns how many lookups failed."""
+    failed = 0
     for i, repo in enumerate(owned_repos):
         print(f"  [own {i+1}/{len(owned_repos)}] {repo}... ", end="", flush=True)
-        a, d, c = get_owned_repo_stats(repo)
-
-        if a is None:
-            # API failure — use cached value
-            cached = cache["repos"].get(repo)
-            cached_a = cached.get("added", 0) if cached else 0
-            if cached_a > 0:
-                a = cached_a
-                d = cached.get("deleted", 0) if cached else 0
-                c = cached.get("commits", 0) if cached else 0
-                cached_repos_used += 1
-                print(f"CACHED +{a}/-{d} ({c} commits)", flush=True)
-            else:
-                repos_failed += 1
-                print("FAIL (no cache)", flush=True)
+        added, deleted, commits = get_owned_repo_stats(repo)
+        if added is None:
+            failed += 1
+            print("API FAILED, keeping cached totals", flush=True)
             continue
+        entry = merge_repo_stats(cache, repo, added, deleted, commits, "owned")
+        print(f"+{entry['added']}/-{entry['deleted']} ({entry['commits']} commits)", flush=True)
+    return failed
 
-        # Update cache — enforce monotonic: never decrease a repo's LOC
-        cached = cache["repos"].get(repo, {})
-        cached_a = cached.get("added", 0) if cached else 0
-        cached_d = cached.get("deleted", 0) if cached else 0
-        cached_c = cached.get("commits", 0) if cached else 0
-        # Use max of cached vs fresh API result to prevent GitHub's lazy
-        # stats recomputation from producing lower numbers on different runs
-        final_a = max(a, cached_a)
-        final_d = max(d, cached_d)
-        final_c = max(c, cached_c)
 
-        cache["repos"][repo] = {
-            "added": final_a, "deleted": final_d, "commits": final_c,
-            "type": "owned",
-            "last_updated": datetime.now(timezone.utc).isoformat()
-        }
-
-        if final_a > 0 or final_d > 0 or final_c > 0:
-            total_added += final_a
-            total_deleted += final_d
-            total_commits += final_c
-            repos_with_commits += 1
-            print(f"+{final_a}/-{final_d} ({final_c} commits)", flush=True)
-        else:
-            print("no commits", flush=True)
-
-    # === Phase 2: External repos via PR diff API (single batch call) ===
-    print(f"\nPhase 2: External repos (single batch via gh search prs)", flush=True)
+def refresh_external(cache):
+    """Refresh external-repo PR stats from the API. Returns how many repos were seen."""
     ext_stats = get_external_repos_stats()
-    print(f"  Found {len(ext_stats)} external repos with PRs", flush=True)
-
-    for i, repo in enumerate(sorted(ext_stats.keys())):
+    for repo in sorted(ext_stats):
         s = ext_stats[repo]
-        a = s["added"]
-        d = s["deleted"]
-        c = s["count"]
-        print(f"  [ext {i+1}/{len(ext_stats)}] {repo}... +{a}/-{d} ({c} PRs)", flush=True)
+        entry = merge_repo_stats(cache, repo, s["added"], s["deleted"], s["count"], "external")
+        print(f"  [ext] {repo}... +{entry['added']}/-{entry['deleted']} ({s['count']} PRs)", flush=True)
+    return len(ext_stats)
 
-        total_added += a
-        total_deleted += d
-        total_commits += c
-        repos_with_commits += 1
-        cache["repos"][repo] = {
-            "added": a, "deleted": d, "commits": c,
-            "type": "external",
-            "last_updated": datetime.now(timezone.utc).isoformat()
-        }
 
-    # Check cache for external repos not found this run (API failure/rate limit)
-    for repo, cached in cache["repos"].items():
-        if cached.get("type") == "external" and repo not in ext_stats:
-            a = cached.get("added", 0)
-            d = cached.get("deleted", 0)
-            c = cached.get("commits", 0)
-            if a > 0 or c > 0:
-                total_added += a
-                total_deleted += d
-                total_commits += c
-                repos_with_commits += 1
-                cached_repos_used += 1
-                print(f"  [cache] {repo}... +{a}/-{d} ({c} PRs)", flush=True)
+def sum_cache_totals(cache):
+    """Lifetime totals across every repo ever recorded, including repos since deleted."""
+    totals = {"added": 0, "deleted": 0, "commits": 0, "repos_with_commits": 0}
+    for entry in cache["repos"].values():
+        totals["added"] += entry.get("added", 0)
+        totals["deleted"] += entry.get("deleted", 0)
+        totals["commits"] += entry.get("commits", 0)
+        if any(entry.get(k, 0) for k in ("added", "deleted", "commits")):
+            totals["repos_with_commits"] += 1
+    return totals
 
-    # === Summary ===
-    net = total_added - total_deleted
+
+def warn_if_shrunk(previous, totals):
+    """Lifetime totals must never fall; report loudly if they do."""
+    for key in ("added", "deleted", "commits"):
+        if previous.get(key, 0) > totals[key]:
+            print(f"WARN: lifetime {key} fell from {previous[key]:,} to {totals[key]:,}", flush=True)
+
+
+def main():
+    print(f"Counting LOC for @{USERNAME} via API (deterministic, no cloning)...", flush=True)
+
+    cache = load_cache()
+    previous = dict(cache.get("lifetime_total") or {})
+
+    owned_repos = get_owned_repos()
+    print(f"\nPhase 1: Owned repos ({len(owned_repos)} via user/repos?affiliation=owner)", flush=True)
+    repos_failed = refresh_owned(cache, owned_repos)
+
+    print("\nPhase 2: External repos (closed PRs via search/issues)", flush=True)
+    external_seen = refresh_external(cache)
+    print(f"  External repos seen this run: {external_seen}", flush=True)
+
+    totals = sum_cache_totals(cache)
+    net = totals["added"] - totals["deleted"]
+    warn_if_shrunk(previous, totals)
 
     print(f"\n{'='*60}", flush=True)
-    print(f"TOTAL: +{total_added:,} / -{total_deleted:,} / net {net:,}", flush=True)
-    print(f"Across {repos_with_commits} repos, {total_commits} commits/PRs", flush=True)
-    print(f"Cache: {cached_repos_used} repos used cached values, {repos_failed} failed", flush=True)
+    print(f"TOTAL: +{totals['added']:,} / -{totals['deleted']:,} / net {net:,}", flush=True)
+    print(f"Across {totals['repos_with_commits']} repos, {totals['commits']} commits/PRs", flush=True)
+    print(f"Owned lookups failed this run: {repos_failed} (kept cached values)", flush=True)
     print(f"{'='*60}", flush=True)
 
-    # Save cache with lifetime totals
-    cache["lifetime_total"] = {
-        "added": total_added,
-        "deleted": total_deleted,
-        "commits": total_commits,
-        "net": net,
-        "repos_with_commits": repos_with_commits
-    }
+    cache["lifetime_total"] = {**totals, "net": net}
     save_cache(cache)
     print(f"Cache → {CACHE_FILE}", flush=True)
 
-    # Generate SVG
-    svg = generate_svg(total_added, total_deleted, repos_with_commits, total_commits)
+    svg = generate_svg(totals["added"], totals["deleted"], totals["repos_with_commits"], totals["commits"])
     os.makedirs(OUTPUT_DIR, exist_ok=True)
 
     svg_path = os.path.join(OUTPUT_DIR, "loc-stats.svg")
@@ -402,14 +342,13 @@ def main():
         json.dump({
             "username": USERNAME,
             "emails_matched": EMAILS,
-            "total_added": total_added,
-            "total_deleted": total_deleted,
+            "total_added": totals["added"],
+            "total_deleted": totals["deleted"],
             "net_lines": net,
-            "total_commits": total_commits,
-            "repos_with_commits": repos_with_commits,
+            "total_commits": totals["commits"],
+            "repos_with_commits": totals["repos_with_commits"],
             "repos_failed": repos_failed,
-            "cached_repos_used": cached_repos_used,
-            "method": "api_stats_contributors",
+            "method": "api_stats_contributors + api_search_closed_prs (lifetime cache)",
             "updated": datetime.now(timezone.utc).isoformat()
         }, f, indent=2)
     print(f"JSON → {json_path}", flush=True)
