@@ -1,13 +1,13 @@
 {
-  "lifetime_total": 24482989290,
-  "last_update": "2026-12-16T12:56:13.894155",
-  "sessions_count": 5086,
+  "lifetime_total": 24483194388,
+  "last_update": "2026-12-16T13:04:28.852753",
+  "sessions_count": 5087,
   "breakdown": {
-    "input_tokens": 10905965982,
-    "output_tokens": 95715718,
-    "cache_read_tokens": 13451656059,
+    "input_tokens": 10906008112,
+    "output_tokens": 95726723,
+    "cache_read_tokens": 13451799147,
     "cache_write_tokens": 0,
-    "reasoning_tokens": 29651531
+    "reasoning_tokens": 29660406
   },
   "claude_total": 5863304106,
   "claude_sessions": 114,
