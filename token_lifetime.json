@@ -1,35 +1,35 @@
 {
-  "lifetime_total": 24503381481,
-  "last_update": "2026-12-17T05:33:57.533502",
-  "sessions_count": 5122,
+  "lifetime_total": 24524894316,
+  "last_update": "2026-12-18T05:34:15.576719",
+  "sessions_count": 5171,
   "breakdown": {
-    "input_tokens": 10908175242,
-    "output_tokens": 96341254,
-    "cache_read_tokens": 13468726891,
+    "input_tokens": 10910745202,
+    "output_tokens": 97024641,
+    "cache_read_tokens": 13486435115,
     "cache_write_tokens": 0,
-    "reasoning_tokens": 30138094
+    "reasoning_tokens": 30689358
   },
-  "claude_total": 5911848215,
-  "claude_sessions": 116,
-  "claude_cost": 1628.36,
+  "claude_total": 6749530132,
+  "claude_sessions": 120,
+  "claude_cost": 1713.76,
   "claude_models": {
     "claude-haiku-5-5": {
-      "in": 12702529,
-      "out": 12607216,
-      "cache_r": 1368800398,
-      "cache_w": 27171228
+      "in": 12966424,
+      "out": 13246804,
+      "cache_r": 2074077408,
+      "cache_w": 35031890
     },
     "claude-sonnet-5-5": {
-      "in": 221088,
-      "out": 9107425,
-      "cache_r": 1437706394,
-      "cache_w": 38871313
+      "in": 223535,
+      "out": 9166198,
+      "cache_r": 1479471305,
+      "cache_w": 39862188
     },
     "claude-opus-5-5": {
-      "in": 144785,
-      "out": 13760450,
-      "cache_r": 2893947496,
-      "cache_w": 33296470
+      "in": 145115,
+      "out": 13878527,
+      "cache_r": 2972868573,
+      "cache_w": 35080742
     },
     "claude-fable-5-2": {
       "in": 1424,
