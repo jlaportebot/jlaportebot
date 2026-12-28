@@ -1,6 +1,6 @@
 {
   "lifetime_total": 24607372576,
-  "last_update": "2026-12-27T05:37:05.111902",
+  "last_update": "2026-12-27T19:20:28.033610",
   "sessions_count": 5238,
   "breakdown": {
     "input_tokens": 10932711812,
@@ -66,6 +66,40 @@
       "out": 19102512,
       "cache_r": 3008000782,
       "cache_w": 161300740
+    }
+  },
+  "google_total": 20568536,
+  "google_sessions": 12,
+  "google_models": {
+    "gemini-4-neon-xhigh": {
+      "in": 1487939,
+      "out": 98815,
+      "cache_r": 5155795,
+      "cache_w": 0
+    },
+    "gemini-helium-medium": {
+      "in": 1270200,
+      "out": 65038,
+      "cache_r": 7401138,
+      "cache_w": 0
+    },
+    "gemini-4-carbon-low": {
+      "in": 155141,
+      "out": 8394,
+      "cache_r": 846480,
+      "cache_w": 0
+    },
+    "gemini-4-carbon-medium": {
+      "in": 369955,
+      "out": 14282,
+      "cache_r": 1675676,
+      "cache_w": 0
+    },
+    "gemini-4-neon-high": {
+      "in": 244786,
+      "out": 18068,
+      "cache_r": 1756829,
+      "cache_w": 0
     }
   }
 }
