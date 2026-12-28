@@ -25,6 +25,7 @@ ROSE = "#fb7185"
 
 NVIDIA = "#76b900"      # green (NVIDIA NIM)
 ANTHROPIC = "#d97757"   # warm (Claude)
+GOOGLE = "#4285f4"      # blue (Google Gemini)
 TOTAL = "#22d3ee"       # cyan (combined)
 
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif"
@@ -119,11 +120,11 @@ def panel(x, y, w, h, accent=None, prefix="p"):
     return "\n".join(out)
 
 
-def stat_card(x, y, w, h, label, value, accent, value_size=34, sublabel=None):
+def stat_card(x, y, w, h, label, value, accent, value_size=34, sublabel=None, max_label_chars=32):
     """A big-number metric card — label above, value below, accent strip."""
     out = [panel(x, y, w, h, accent)]
     # Wrap long labels so they stay inside the card box instead of overflowing.
-    label_lines = wrap_text(label.upper(), max_chars=32)
+    label_lines = wrap_text(label.upper(), max_chars=max_label_chars)
     label_y = y + 28
     for line in label_lines:
         out.append(
@@ -191,6 +192,11 @@ def group(n):
 
 
 def pct(part, whole):
-    if not whole:
+    if not whole or not part:
         return "0.0%"
-    return f"{100.0 * part / whole:.1f}%"
+    val = 100.0 * part / whole
+    if val < 0.01:
+        return "<0.01%"
+    if val < 0.1:
+        return f"{val:.2f}%"
+    return f"{val:.1f}%"

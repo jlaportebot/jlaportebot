@@ -39,8 +39,9 @@ def main():
 
     n_total = token.get("lifetime_total", 0)
     claude_total = token.get("claude_total", 0)
+    google_total = token.get("google_total", 0)
 
-    grand = n_total + claude_total
+    grand = n_total + claude_total + google_total
 
     lines = []
     lines.append("# jlaportebot")
@@ -54,7 +55,7 @@ def main():
     lines.append("")
 
     README.write_text("\n".join(lines))
-    print(f"README → {README} (NIM={human(n_total)} Claude={human(claude_total)} Total={human(grand)})")
+    print(f"README → {README} (NIM={human(n_total)} Claude={human(claude_total)} Google={human(google_total)} Total={human(grand)})")
     return 0
 
 
