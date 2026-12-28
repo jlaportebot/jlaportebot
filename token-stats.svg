@@ -9,28 +9,28 @@
   <rect width="960" height="962" rx="18" fill="none" stroke="#273254" stroke-width="1"/>
   <text x="32" y="36" fill="#eef2fb" font-size="17" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">Lifetime Token Consumption</text>
   <text x="32" y="60" fill="#93a3c1" font-size="12" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">Hermes Agent (NVIDIA NIM) · Claude Code CLI · Google Gemini (Antigravity) · Combined</text>
-  <text x="928" y="34" fill="#6270a1" font-size="11" text-anchor="end" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">Updated 2026-12-27</text>
+  <text x="928" y="34" fill="#6270a1" font-size="11" text-anchor="end" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">Updated 2026-12-28</text>
   <rect x="32" y="96" width="285.3333333333333" height="166" rx="14" fill="#111930" stroke="#273254" stroke-width="1"/>
   <rect x="32" y="96" width="285.3333333333333" height="166" rx="14" fill="none" stroke="#76b900" stroke-opacity="0.35" stroke-width="1"/>
   <text x="56" y="124" fill="#93a3c1" font-size="11.5" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" letter-spacing="1.2">NVIDIA NIM (HERMES</text>
   <text x="56" y="139" fill="#93a3c1" font-size="11.5" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" letter-spacing="1.2">AGENT)</text>
   <rect x="56" y="160" width="24" height="4" rx="2" fill="#76b900"/>
   <text x="56" y="204" fill="#eef2fb" font-size="32" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">24.61B</text>
-  <text x="56" y="242" fill="#6270a1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">5,238 sessions  •  69.1%</text>
+  <text x="56" y="242" fill="#6270a1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">5,239 sessions  •  69.0%</text>
   <rect x="337.3333333333333" y="96" width="285.3333333333333" height="166" rx="14" fill="#111930" stroke="#273254" stroke-width="1"/>
   <rect x="337.3333333333333" y="96" width="285.3333333333333" height="166" rx="14" fill="none" stroke="#d97757" stroke-opacity="0.35" stroke-width="1"/>
   <text x="361.3333333333333" y="124" fill="#93a3c1" font-size="11.5" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" letter-spacing="1.2">CLAUDE CODE CLI</text>
   <text x="361.3333333333333" y="139" fill="#93a3c1" font-size="11.5" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" letter-spacing="1.2">(CONTROLLED BY HERMES)</text>
   <rect x="361.3333333333333" y="160" width="24" height="4" rx="2" fill="#d97757"/>
   <text x="361.3333333333333" y="204" fill="#eef2fb" font-size="32" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">10.99B</text>
-  <text x="361.3333333333333" y="242" fill="#6270a1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">175 sessions  •  30.9%</text>
+  <text x="361.3333333333333" y="242" fill="#6270a1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">175 sessions  •  30.8%</text>
   <rect x="642.6666666666666" y="96" width="285.3333333333333" height="166" rx="14" fill="#111930" stroke="#273254" stroke-width="1"/>
   <rect x="642.6666666666666" y="96" width="285.3333333333333" height="166" rx="14" fill="none" stroke="#4285f4" stroke-opacity="0.35" stroke-width="1"/>
   <text x="666.6666666666666" y="124" fill="#93a3c1" font-size="11.5" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" letter-spacing="1.2">GOOGLE GEMINI</text>
   <text x="666.6666666666666" y="139" fill="#93a3c1" font-size="11.5" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" letter-spacing="1.2">(ANTIGRAVITY)</text>
   <rect x="666.6666666666666" y="160" width="24" height="4" rx="2" fill="#4285f4"/>
-  <text x="666.6666666666666" y="204" fill="#eef2fb" font-size="32" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">20.57M</text>
-  <text x="666.6666666666666" y="242" fill="#6270a1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">12 sessions  •  0.06%</text>
+  <text x="666.6666666666666" y="204" fill="#eef2fb" font-size="32" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">69.15M</text>
+  <text x="666.6666666666666" y="242" fill="#6270a1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">21 sessions  •  0.2%</text>
   <rect x="32" y="280" width="896" height="286" rx="14" fill="#111930" stroke="#273254" stroke-width="1"/>
   <rect x="32" y="280" width="896" height="286" rx="14" fill="none" stroke="#d97757" stroke-opacity="0.35" stroke-width="1"/>
   <text x="56" y="306" fill="#eef2fb" font-size="14" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">Claude Code CLI (controlled by hermes) — token use by model</text>
@@ -93,7 +93,7 @@
   <text x="904" y="505" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">909.27K</text>
   <text x="56" y="524" fill="#93a3c1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">+1 more model</text>
   <text x="430" y="524" fill="#93a3c1" font-size="10" font-weight="700" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">349.09K</text>
-  <text x="56" y="548" fill="#93a3c1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">Claude = 30.9% of grand total · 175 sessions · $3,191.93 cost · lifetime ledger</text>
+  <text x="56" y="548" fill="#93a3c1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">Claude = 30.8% of grand total · 175 sessions · $3,191.93 cost · lifetime ledger</text>
   <rect x="32" y="584" width="896" height="210" rx="14" fill="#111930" stroke="#273254" stroke-width="1"/>
   <rect x="32" y="584" width="896" height="210" rx="14" fill="none" stroke="#4285f4" stroke-opacity="0.35" stroke-width="1"/>
   <text x="56" y="610" fill="#eef2fb" font-size="14" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">Google Gemini (Antigravity) — token use by model</text>
@@ -107,53 +107,53 @@
   <text x="904" y="656" fill="#93a3c1" font-size="10" font-weight="700" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">Cache W</text>
   <line x1="56" y1="662" x2="904" y2="662" stroke="#273254" stroke-width="1"/>
   <text x="56" y="676" fill="#eef2fb" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="start">gemini-helium-medium</text>
-  <text x="430" y="676" fill="#eef2fb" font-size="10.5" font-weight="700" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">8.74M</text>
-  <text x="550" y="676" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">1.27M</text>
-  <text x="670" y="676" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">65.04K</text>
-  <text x="790" y="676" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">7.4M</text>
+  <text x="430" y="676" fill="#eef2fb" font-size="10.5" font-weight="700" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">22.69M</text>
+  <text x="550" y="676" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">2M</text>
+  <text x="670" y="676" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">196.84K</text>
+  <text x="790" y="676" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">20.49M</text>
   <text x="904" y="676" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">0</text>
-  <text x="56" y="695" fill="#eef2fb" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="start">gemini-4-neon-xhigh</text>
-  <text x="430" y="695" fill="#eef2fb" font-size="10.5" font-weight="700" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">6.74M</text>
-  <text x="550" y="695" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">1.49M</text>
-  <text x="670" y="695" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">98.81K</text>
-  <text x="790" y="695" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">5.16M</text>
+  <text x="56" y="695" fill="#eef2fb" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="start">gemini-4-neon-high</text>
+  <text x="430" y="695" fill="#eef2fb" font-size="10.5" font-weight="700" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">21.63M</text>
+  <text x="550" y="695" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">794.49K</text>
+  <text x="670" y="695" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">71.97K</text>
+  <text x="790" y="695" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">20.76M</text>
   <text x="904" y="695" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">0</text>
-  <text x="56" y="714" fill="#eef2fb" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="start">gemini-4-carbon-medium</text>
-  <text x="430" y="714" fill="#eef2fb" font-size="10.5" font-weight="700" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">2.06M</text>
-  <text x="550" y="714" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">369.95K</text>
-  <text x="670" y="714" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">14.28K</text>
-  <text x="790" y="714" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">1.68M</text>
+  <text x="56" y="714" fill="#eef2fb" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="start">gemini-4-carbon-low</text>
+  <text x="430" y="714" fill="#eef2fb" font-size="10.5" font-weight="700" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">16.03M</text>
+  <text x="550" y="714" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">1.2M</text>
+  <text x="670" y="714" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">41.91K</text>
+  <text x="790" y="714" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">14.79M</text>
   <text x="904" y="714" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">0</text>
-  <text x="56" y="733" fill="#eef2fb" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="start">gemini-4-neon-high</text>
-  <text x="430" y="733" fill="#eef2fb" font-size="10.5" font-weight="700" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">2.02M</text>
-  <text x="550" y="733" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">244.79K</text>
-  <text x="670" y="733" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">18.07K</text>
-  <text x="790" y="733" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">1.76M</text>
+  <text x="56" y="733" fill="#eef2fb" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="start">gemini-4-neon-xhigh</text>
+  <text x="430" y="733" fill="#eef2fb" font-size="10.5" font-weight="700" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">6.74M</text>
+  <text x="550" y="733" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">1.49M</text>
+  <text x="670" y="733" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">98.81K</text>
+  <text x="790" y="733" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">5.16M</text>
   <text x="904" y="733" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">0</text>
-  <text x="56" y="752" fill="#eef2fb" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="start">gemini-4-carbon-low</text>
-  <text x="430" y="752" fill="#eef2fb" font-size="10.5" font-weight="700" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">1.01M</text>
-  <text x="550" y="752" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">155.14K</text>
-  <text x="670" y="752" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">8.39K</text>
-  <text x="790" y="752" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">846.48K</text>
+  <text x="56" y="752" fill="#eef2fb" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="start">gemini-4-carbon-medium</text>
+  <text x="430" y="752" fill="#eef2fb" font-size="10.5" font-weight="700" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">2.06M</text>
+  <text x="550" y="752" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">369.95K</text>
+  <text x="670" y="752" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">14.28K</text>
+  <text x="790" y="752" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">1.68M</text>
   <text x="904" y="752" fill="#6270a1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">0</text>
-  <text x="56" y="776" fill="#93a3c1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">Google = 0.06% of grand total · 12 sessions · lifetime ledger</text>
+  <text x="56" y="776" fill="#93a3c1" font-size="10" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">Google = 0.2% of grand total · 21 sessions · lifetime ledger</text>
   <rect x="32" y="812" width="896" height="122" rx="14" fill="#111930" stroke="#273254" stroke-width="1"/>
   <rect x="32" y="812" width="896" height="122" rx="14" fill="none" stroke="#22d3ee" stroke-opacity="0.35" stroke-width="1"/>
   <text x="56" y="840" fill="#93a3c1" font-size="11.5" font-weight="700" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif" letter-spacing="1.2">COMBINED LIFETIME TOTAL</text>
-  <text x="904" y="840" fill="#6270a1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">5,425 sessions across 3 providers</text>
+  <text x="904" y="840" fill="#6270a1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace" text-anchor="end">5,435 sessions across 3 providers</text>
   <rect x="56" y="850" width="24" height="4" rx="2" fill="#22d3ee"/>
-  <text x="56" y="890" fill="#eef2fb" font-size="34" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">35.62B</text>
+  <text x="56" y="890" fill="#eef2fb" font-size="34" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Helvetica,Arial,sans-serif">35.67B</text>
   <clipPath id="tbar-clip"><rect x="240" y="870" width="664" height="12" rx="6"/></clipPath>
   <rect x="240" y="870" width="664" height="12" rx="6" fill="#1b2544"/>
   <g clip-path="url(#tbar-clip)">
-    <rect x="240.00" y="870" width="455.07" height="12" fill="#76b900"/>
-    <rect x="695.07" y="870" width="204.93" height="12" fill="#d97757"/>
+    <rect x="240.00" y="870" width="455.35" height="12" fill="#76b900"/>
+    <rect x="695.35" y="870" width="204.65" height="12" fill="#d97757"/>
     <rect x="900.00" y="870" width="4.00" height="12" fill="#4285f4"/>
   </g>
   <circle cx="60" cy="910.5" r="4" fill="#76b900"/>
-  <text x="71" y="914" fill="#93a3c1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">Hermes (NIM) 24.61B (69.1%)</text>
+  <text x="71" y="914" fill="#93a3c1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">Hermes (NIM) 24.61B (69.0%)</text>
   <circle cx="350" cy="910.5" r="4" fill="#d97757"/>
-  <text x="361" y="914" fill="#93a3c1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">Claude 10.99B (30.9%)</text>
+  <text x="361" y="914" fill="#93a3c1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">Claude 10.99B (30.8%)</text>
   <circle cx="640" cy="910.5" r="4" fill="#4285f4"/>
-  <text x="651" y="914" fill="#93a3c1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">Google 20.57M (0.06%)</text>
+  <text x="651" y="914" fill="#93a3c1" font-size="10.5" font-family="'SFMono-Regular',Menlo,Consolas,'Liberation Mono',monospace">Google 69.15M (0.2%)</text>
 </svg>

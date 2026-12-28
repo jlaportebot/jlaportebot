@@ -1,13 +1,13 @@
 {
-  "lifetime_total": 24607372576,
-  "last_update": "2026-12-27T19:20:28.033610",
-  "sessions_count": 5238,
+  "lifetime_total": 24607641690,
+  "last_update": "2026-12-28T05:38:39.566648",
+  "sessions_count": 5239,
   "breakdown": {
-    "input_tokens": 10932711812,
-    "output_tokens": 98649777,
-    "cache_read_tokens": 13544127019,
+    "input_tokens": 10932782450,
+    "output_tokens": 98658882,
+    "cache_read_tokens": 13544309131,
     "cache_write_tokens": 0,
-    "reasoning_tokens": 31883968
+    "reasoning_tokens": 31891227
   },
   "claude_total": 10994206474,
   "claude_sessions": 175,
@@ -68,8 +68,8 @@
       "cache_w": 161300740
     }
   },
-  "google_total": 20568536,
-  "google_sessions": 12,
+  "google_total": 69150417,
+  "google_sessions": 21,
   "google_models": {
     "gemini-4-neon-xhigh": {
       "in": 1487939,
@@ -78,15 +78,15 @@
       "cache_w": 0
     },
     "gemini-helium-medium": {
-      "in": 1270200,
-      "out": 65038,
-      "cache_r": 7401138,
+      "in": 1999567,
+      "out": 196837,
+      "cache_r": 20494840,
       "cache_w": 0
     },
     "gemini-4-carbon-low": {
-      "in": 155141,
-      "out": 8394,
-      "cache_r": 846480,
+      "in": 1199576,
+      "out": 41907,
+      "cache_r": 14789290,
       "cache_w": 0
     },
     "gemini-4-carbon-medium": {
@@ -96,9 +96,9 @@
       "cache_w": 0
     },
     "gemini-4-neon-high": {
-      "in": 244786,
-      "out": 18068,
-      "cache_r": 1756829,
+      "in": 794493,
+      "out": 71968,
+      "cache_r": 20759477,
       "cache_w": 0
     }
   }
