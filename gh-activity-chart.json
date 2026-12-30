@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T05:30:59.463918",
+  "generated_at": "2026-12-30T05:30:55.990739",
   "pr_count": 365,
   "repo_count": 45,
   "daily": [
@@ -1933,6 +1933,14 @@
     },
     {
       "date": "2026-12-29",
+      "repos_total": 45,
+      "prs_opened_total": 365,
+      "prs_open_total": 14,
+      "prs_merged_total": 196,
+      "prs_closed_total": 155
+    },
+    {
+      "date": "2026-12-30",
       "repos_total": 45,
       "prs_opened_total": 365,
       "prs_open_total": 14,

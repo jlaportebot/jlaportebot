@@ -4,12 +4,12 @@
     "jlaportebot@gmail.com",
     "jlaportebot@users.noreply.github.com"
   ],
-  "total_added": 3655787,
-  "total_deleted": 994167,
-  "net_lines": 2661620,
-  "total_commits": 1748,
-  "repos_with_commits": 107,
-  "repos_failed": 2,
+  "total_added": 3656574,
+  "total_deleted": 994930,
+  "net_lines": 2661644,
+  "total_commits": 1753,
+  "repos_with_commits": 108,
+  "repos_failed": 1,
   "method": "api_stats_contributors + api_search_closed_prs (lifetime cache)",
-  "updated": "2026-12-29T10:34:46.790153+00:00"
+  "updated": "2026-12-30T10:34:36.114380+00:00"
 }
