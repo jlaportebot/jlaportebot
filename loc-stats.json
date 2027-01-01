@@ -9,7 +9,7 @@
   "net_lines": 2661681,
   "total_commits": 1756,
   "repos_with_commits": 108,
-  "repos_failed": 0,
+  "repos_failed": 2,
   "method": "api_stats_contributors + api_search_closed_prs (lifetime cache)",
-  "updated": "2026-12-31T10:34:47.079646+00:00"
+  "updated": "2027-01-01T10:34:19.811728+00:00"
 }
